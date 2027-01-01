@@ -1,0 +1,36 @@
+INFO: [XSIM 43-4323] No Change in HDL. Linking previously generated obj files to create kernel
+INFO: [USF-XSim-69] 'elaborate' step finished in '2' seconds
+Time resolution is 1 ps
+----------------------------------
+Starting Asynchronous FIFO Test
+----------------------------------
+TEST 1 PASSED: Reset flags
+TEST 2 PASSED: FIFO full after 8 writes
+TEST 3 PASSED: Write blocked while full
+Read 0 PASSED
+Read 1 PASSED
+Read 2 PASSED
+Read 3 PASSED
+Read 4 PASSED
+Read 5 PASSED
+Read 6 PASSED
+Read 7 PASSED
+TEST 4 PASSED: FIFO empty after 8 reads
+READ DEBUG: time=526000 expected=00 actual=88 rd_ptr=8 empty=1
+TEST 5 PASSED: Read blocked while empty
+TEST 6 PASSED: Pointer wraparound
+SIMULTANEOUS RW COMPLETE: time=666000 wr_ptr=11 rd_ptr=10 rd_data=a1
+TEST 7 PASSED: Simultaneous read/write at occupancy 1
+SIMULTANEOUS RW COMPLETE: time=876000 wr_ptr=3 rd_ptr=12 rd_data=30
+relaunch_sim: Time (s): cpu = 00:00:04 ; elapsed = 00:00:06 . Memory (MB): peak = 3985.309 ; gain = 0.000
+run -all
+TEST 8 PASSED: Simultaneous read/write at occupancy 7
+SIMULTANEOUS RW COMPLETE: time=1076000 wr_ptr=4 rd_ptr=3 rd_data=b7
+TEST 9 PASSED: Simultaneous requests while empty
+TEST 9A PASSED: Read-data register held while empty
+SIMULTANEOUS RW COMPLETE: time=1380000 wr_ptr=13 rd_ptr=6 rd_data=d0
+TEST 10 PASSED: Simultaneous requests while full
+----------------------------------
+PASS: All asynchronous FIFO tests passed.
+----------------------------------
+$finish called at time : 1568 ns
