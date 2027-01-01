@@ -1,0 +1,63 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2025.2 (win64) Build 6299465 Fri Nov 14 19:35:11 GMT 2025
+| Date         : Fri Jan  1 11:52:05 2027
+| Host         : LAPTOP-6EBP80LR running 64-bit major release  (build 9200)
+| Command      : report_cdc -details -file D:/Verilog_Project/Clock-Domain-Crossing-Design-and-Verification/Reports/CDC/cdc_report.txt
+| Design       : async_fifo
+| Device       : 7a12ti-csg325
+| Speed File   : -1L  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+CDC Report
+
+ID      Severity  Count  Description
+------  --------  -----  -------------------------------------------------------
+CDC-3   Info          2  1-bit synchronized with ASYNC_REG property
+CDC-6   Warning       2  Multi-bit synchronized with ASYNC_REG property
+CDC-9   Info          2  Asynchronous reset synchronized with ASYNC_REG property
+CDC-15  Warning       8  Clock enable controlled CDC structure detected
+
+Source Clock: input port clock
+Destination Clock: rd_clk
+CDC Type: No Common Primary Clock
+
+Row  ID     Severity  Description                                              Depth  Exception   Source (From)  Destination (To)
+---  -----  --------  -------------------------------------------------------  -----  ----------  -------------  ----------------------
+  1  CDC-9  Info      Asynchronous reset synchronized with ASYNC_REG property      2  False Path  rst_n          rd_rst_sync_reg[0]/CLR
+
+Source Clock: wr_clk
+Destination Clock: rd_clk
+CDC Type: No Common Primary Clock
+
+Row  ID      Severity  Description                                     Depth  Exception                Source (From)                Destination (To)
+---  ------  --------  ----------------------------------------------  -----  -----------------------  ---------------------------  ------------------------
+  1  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  mem_reg_0_7_0_5/RAMA/CLK     rd_data_reg[0]/D
+  2  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  mem_reg_0_7_0_5/RAMA_D1/CLK  rd_data_reg[1]/D
+  3  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  mem_reg_0_7_0_5/RAMB/CLK     rd_data_reg[2]/D
+  4  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  mem_reg_0_7_0_5/RAMB_D1/CLK  rd_data_reg[3]/D
+  5  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  mem_reg_0_7_0_5/RAMC/CLK     rd_data_reg[4]/D
+  6  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  mem_reg_0_7_0_5/RAMC_D1/CLK  rd_data_reg[5]/D
+  7  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  mem_reg_0_7_6_7/DP/CLK       rd_data_reg[6]/D
+  8  CDC-15  Warning   Clock enable controlled CDC structure detected      0  Max Delay Datapath Only  mem_reg_0_7_6_7__0/DP/CLK    rd_data_reg[7]/D
+  9  CDC-6   Warning   Multi-bit synchronized with ASYNC_REG property      2  Max Delay Datapath Only  wr_gray_reg[2:0]/C           wr_gray_sync1_reg[2:0]/D
+ 10  CDC-3   Info      1-bit synchronized with ASYNC_REG property          2  Max Delay Datapath Only  wr_bin_reg[3]/C              wr_gray_sync1_reg[3]/D
+
+Source Clock: input port clock
+Destination Clock: wr_clk
+CDC Type: No Common Primary Clock
+
+Row  ID     Severity  Description                                              Depth  Exception   Source (From)  Destination (To)
+---  -----  --------  -------------------------------------------------------  -----  ----------  -------------  ----------------------
+  1  CDC-9  Info      Asynchronous reset synchronized with ASYNC_REG property      2  False Path  rst_n          wr_rst_sync_reg[0]/CLR
+
+Source Clock: rd_clk
+Destination Clock: wr_clk
+CDC Type: No Common Primary Clock
+
+Row  ID     Severity  Description                                     Depth  Exception                Source (From)       Destination (To)
+---  -----  --------  ----------------------------------------------  -----  -----------------------  ------------------  ------------------------
+  1  CDC-6  Warning   Multi-bit synchronized with ASYNC_REG property      2  Max Delay Datapath Only  rd_gray_reg[2:0]/C  rd_gray_sync1_reg[2:0]/D
+  2  CDC-3  Info      1-bit synchronized with ASYNC_REG property          2  Max Delay Datapath Only  rd_bin_reg[3]/C     rd_gray_sync1_reg[3]/D
+

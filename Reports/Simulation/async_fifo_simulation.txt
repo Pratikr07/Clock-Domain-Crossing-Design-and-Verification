@@ -1,0 +1,26 @@
+Asynchronous FIFO - Simulation Verification
+===========================================
+
+Configuration:
+- FIFO depth: 8 entries
+- Data width: 8 bits
+- Write clock period: 10 ns
+- Read clock period: 14 ns
+
+Verification:
+1. Reset behavior - PASS
+2. FIFO fill - PASS
+3. Write blocked while full - PASS
+4. Read all entries in order - PASS
+5. Read blocked while empty - PASS
+6. Pointer wraparound - PASS
+7. Simultaneous read/write at occupancy 1 - PASS
+8. Simultaneous read/write at occupancy 7 - PASS
+9. Simultaneous requests while empty - PASS
+9A. Read-data register holds while empty - PASS
+10. Simultaneous requests while full - PASS
+
+Final result:
+PASS - All asynchronous FIFO directed tests passed.
+
+Simulation finished at 1568 ns.
